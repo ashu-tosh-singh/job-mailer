@@ -1,0 +1,813 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Job Mailer — Ashutosh Singh</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --bg: #080c12;
+        --surface: #0e1520;
+        --surface2: #141c2b;
+        --border: rgba(255, 255, 255, 0.07);
+        --border-hover: rgba(99, 179, 237, 0.35);
+        --accent: #63b3ed;
+        --accent2: #7ee8c8;
+        --danger: #f87171;
+        --success: #4ade80;
+        --warning: #fbbf24;
+        --text: #e2e8f0;
+        --muted: #64748b;
+        --card-shadow:
+          0 1px 3px rgba(0, 0, 0, 0.5), 0 8px 32px rgba(0, 0, 0, 0.4);
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Outfit", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        padding: 48px 20px 80px;
+        background-image:
+          radial-gradient(
+            ellipse 60% 40% at 20% 10%,
+            rgba(99, 179, 237, 0.06) 0%,
+            transparent 60%
+          ),
+          radial-gradient(
+            ellipse 50% 40% at 80% 90%,
+            rgba(126, 232, 200, 0.05) 0%,
+            transparent 60%
+          );
+      }
+
+      /* ─── HEADER ─── */
+      header {
+        max-width: 960px;
+        margin: 0 auto 40px;
+        display: flex;
+        align-items: baseline;
+        gap: 14px;
+      }
+
+      header h1 {
+        font-family: "DM Serif Display", serif;
+        font-size: clamp(1.6rem, 4vw, 2.4rem);
+        letter-spacing: -0.02em;
+        color: var(--text);
+        line-height: 1.1;
+      }
+
+      header h1 em {
+        font-style: italic;
+        color: var(--accent);
+      }
+
+      header .badge {
+        font-family: "DM Mono", monospace;
+        font-size: 0.7rem;
+        background: rgba(99, 179, 237, 0.1);
+        color: var(--accent);
+        border: 1px solid rgba(99, 179, 237, 0.2);
+        border-radius: 4px;
+        padding: 3px 8px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      /* ─── CARD ─── */
+      .card {
+        max-width: 960px;
+        margin: 0 auto 20px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        box-shadow: var(--card-shadow);
+        overflow: hidden;
+      }
+
+      .card-header {
+        padding: 18px 24px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: var(--surface2);
+      }
+
+      .card-header span {
+        font-family: "DM Mono", monospace;
+        font-size: 0.72rem;
+        color: var(--muted);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .col-labels {
+        display: grid;
+        grid-template-columns: 2fr 1.5fr 1.5fr 2fr 1.5fr 44px;
+        gap: 10px;
+        padding: 10px 20px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .col-labels span {
+        font-family: "DM Mono", monospace;
+        font-size: 0.65rem;
+        color: var(--muted);
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      /* ─── ROWS ─── */
+      #rows-container {
+        padding: 12px 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .row-wrap {
+        position: relative;
+        border-radius: 10px;
+        transition: background 0.2s;
+      }
+
+      .row-wrap:hover {
+        background: rgba(255, 255, 255, 0.02);
+      }
+
+      .row {
+        display: grid;
+        grid-template-columns: 2fr 1.5fr 1.5fr 2fr 1.5fr 44px;
+        gap: 10px;
+        align-items: center;
+      }
+
+      .row-status {
+        position: absolute;
+        left: -14px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--muted);
+        opacity: 0;
+        transition:
+          opacity 0.3s,
+          background 0.3s;
+      }
+
+      .row-wrap.sending .row-status {
+        opacity: 1;
+        background: var(--warning);
+        animation: pulse 1s infinite;
+      }
+      .row-wrap.sent .row-status {
+        opacity: 1;
+        background: var(--success);
+      }
+      .row-wrap.failed .row-status {
+        opacity: 1;
+        background: var(--danger);
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.5);
+        }
+        50% {
+          box-shadow: 0 0 0 5px rgba(251, 191, 36, 0);
+        }
+      }
+
+      /* ─── INPUTS ─── */
+      input {
+        width: 100%;
+        padding: 10px 12px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        color: var(--text);
+        font-family: "Outfit", sans-serif;
+        font-size: 0.875rem;
+        outline: none;
+        transition:
+          border-color 0.2s,
+          background 0.2s,
+          box-shadow 0.2s;
+      }
+
+      input::placeholder {
+        color: var(--muted);
+        font-size: 0.82rem;
+      }
+
+      input:focus {
+        border-color: var(--border-hover);
+        background: rgba(99, 179, 237, 0.04);
+        box-shadow: 0 0 0 3px rgba(99, 179, 237, 0.08);
+      }
+
+      input.filled {
+        border-color: rgba(255, 255, 255, 0.12);
+      }
+
+      /* ─── BUTTONS ─── */
+      button {
+        border: none;
+        cursor: pointer;
+        font-family: "Outfit", sans-serif;
+        font-weight: 500;
+        border-radius: 8px;
+        transition: all 0.2s;
+        outline: none;
+      }
+
+      .btn-remove {
+        width: 36px;
+        height: 36px;
+        background: rgba(248, 113, 113, 0.08);
+        color: var(--danger);
+        border: 1px solid rgba(248, 113, 113, 0.15);
+        font-size: 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px;
+        flex-shrink: 0;
+      }
+
+      .btn-remove:hover {
+        background: rgba(248, 113, 113, 0.18);
+        border-color: rgba(248, 113, 113, 0.4);
+        transform: scale(1.05);
+      }
+
+      /* ─── FOOTER ACTIONS ─── */
+      .actions {
+        max-width: 960px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 4px;
+        gap: 12px;
+      }
+
+      .btn-add {
+        padding: 10px 18px;
+        background: transparent;
+        color: var(--accent);
+        border: 1px solid rgba(99, 179, 237, 0.25);
+        font-size: 0.875rem;
+        letter-spacing: 0.02em;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .btn-add:hover {
+        background: rgba(99, 179, 237, 0.08);
+        border-color: rgba(99, 179, 237, 0.45);
+      }
+
+      .btn-send {
+        padding: 12px 32px;
+        background: linear-gradient(135deg, #2b6cb0, #3182ce);
+        color: white;
+        font-size: 0.9rem;
+        font-weight: 600;
+        letter-spacing: 0.03em;
+        box-shadow: 0 4px 20px rgba(49, 130, 206, 0.35);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .btn-send::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.12),
+          transparent
+        );
+        opacity: 0;
+        transition: opacity 0.2s;
+      }
+
+      .btn-send:hover::before {
+        opacity: 1;
+      }
+      .btn-send:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 6px 28px rgba(49, 130, 206, 0.45);
+      }
+      .btn-send:active {
+        transform: translateY(0);
+      }
+      .btn-send:disabled {
+        opacity: 0.6;
+        pointer-events: none;
+      }
+
+      /* ─── COUNTER ─── */
+      .row-count {
+        font-family: "DM Mono", monospace;
+        font-size: 0.72rem;
+        color: var(--muted);
+        letter-spacing: 0.04em;
+      }
+
+      /* ─── PROGRESS BAR ─── */
+      .progress-wrap {
+        max-width: 960px;
+        margin: 16px auto 0;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 14px 20px;
+        display: none;
+        align-items: center;
+        gap: 14px;
+        animation: fadeIn 0.3s ease;
+      }
+
+      .progress-wrap.visible {
+        display: flex;
+      }
+
+      .progress-bar-bg {
+        flex: 1;
+        height: 4px;
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 99px;
+        overflow: hidden;
+      }
+
+      .progress-bar-fill {
+        height: 100%;
+        background: linear-gradient(90deg, var(--accent), var(--accent2));
+        border-radius: 99px;
+        width: 0%;
+        transition: width 0.4s ease;
+      }
+
+      .progress-label {
+        font-family: "DM Mono", monospace;
+        font-size: 0.72rem;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+
+      /* ─── TOAST ─── */
+      .toast {
+        position: fixed;
+        bottom: 28px;
+        right: 28px;
+        padding: 14px 20px;
+        border-radius: 10px;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: white;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        transform: translateY(20px);
+        opacity: 0;
+        pointer-events: none;
+        transition:
+          transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+          opacity 0.3s ease;
+        z-index: 9999;
+        max-width: 360px;
+      }
+
+      .toast.show {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .toast.success {
+        background: linear-gradient(135deg, #166534, #15803d);
+        border: 1px solid rgba(74, 222, 128, 0.25);
+      }
+      .toast.error {
+        background: linear-gradient(135deg, #7f1d1d, #991b1b);
+        border: 1px solid rgba(248, 113, 113, 0.25);
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(4px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* ─── SPINNER ─── */
+      .spinner {
+        width: 14px;
+        height: 14px;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        border-top-color: white;
+        border-radius: 50%;
+        animation: spin 0.7s linear infinite;
+        display: none;
+      }
+
+      .btn-send.loading .spinner {
+        display: block;
+      }
+      .btn-send.loading .btn-label {
+        display: none;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* ─── DIVIDER ─── */
+      .divider {
+    border: none;
+    height: 1px;
+    background: linear-gradient(
+        to right,
+        transparent,
+        rgba(255,255,255,0.08),
+        transparent
+    );
+    margin: 6px 0;
+}
+
+      /* ─── MOBILE ─── */
+      @media (max-width: 700px) {
+        body {
+          padding: 28px 12px 60px;
+        }
+        .col-labels {
+          display: none;
+        }
+
+        .row {
+          grid-template-columns: 1fr 1fr;
+          grid-template-rows: auto auto auto;
+        }
+
+        .row input:nth-child(4) {
+          grid-column: 1 / -1;
+        }
+        .row input:nth-child(5) {
+          grid-column: 1;
+        }
+        .btn-remove {
+          grid-column: 2;
+          justify-self: end;
+        }
+
+        .actions {
+          flex-wrap: wrap;
+        }
+        .btn-send {
+          flex: 1;
+          justify-content: center;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <h1>Job <em>Mailer</em></h1>
+      <span class="badge">Ashutosh Singh</span>
+    </header>
+
+    <div class="card">
+      <div class="card-header">
+        <span>Application Queue</span>
+        <span class="row-count" id="rowCount">1 recipient</span>
+      </div>
+
+      <div class="col-labels">
+        <span>Recruiter Email</span>
+        <span>Company</span>
+        <span>Role / Designation</span>
+        <span>Email Subject</span>
+        <span>Recruiter Name</span>
+        <span></span>
+      </div>
+
+      <div id="rows-container"></div>
+    </div>
+
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progressFill"></div>
+      </div>
+      <span class="progress-label" id="progressLabel">0 / 0</span>
+    </div>
+
+    <div class="actions" style="margin-top: 16px">
+      <button class="btn-add" onclick="addRow()">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <path
+            d="M7 1v12M1 7h12"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+          />
+        </svg>
+        Add Recipient
+      </button>
+      <button class="btn-send" id="submitBtn" onclick="handleSubmit()">
+        <div class="spinner"></div>
+        <span class="btn-label">
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            style="display: inline; vertical-align: -2px; margin-right: 6px"
+          >
+            <path
+              d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"
+              stroke="white"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          Send Emails
+        </span>
+      </button>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+      // ─── ROW MANAGEMENT ───────────────────────────────────────────────────
+
+      let rowIndex = 0;
+
+      function createRow(idx, removable = false) {
+        const wrap = document.createElement("div");
+        wrap.className = "row-wrap";
+        wrap.dataset.idx = idx;
+
+        const statusDot = document.createElement("div");
+        statusDot.className = "row-status";
+        wrap.appendChild(statusDot);
+
+        const row = document.createElement("div");
+        row.className = "row";
+
+        const fields = [
+          {
+            name: "emails[]",
+            type: "email",
+            placeholder: "recruiter@company.com",
+            required: true,
+          },
+          {
+            name: "companies[]",
+            type: "text",
+            placeholder: "Company Name",
+            required: true,
+          },
+          {
+            name: "designations[]",
+            type: "text",
+            placeholder: "Role / Designation",
+            required: true,
+          },
+          {
+            name: "subjects[]",
+            type: "text",
+            placeholder: "Email Subject",
+            required: true,
+          },
+          {
+            name: "names[]",
+            type: "text",
+            placeholder: "Recruiter Name",
+            required: false,
+          },
+        ];
+
+        fields.forEach((f) => {
+          const input = document.createElement("input");
+          input.type = f.type;
+          input.name = f.name;
+          input.placeholder = f.placeholder;
+          if (f.required) input.required = true;
+          input.addEventListener(
+            "input",
+            onInput.bind(null, input, f.name, row),
+          );
+          row.appendChild(input);
+        });
+
+        // Remove button
+        const rmBtn = document.createElement("button");
+        rmBtn.className = "btn-remove";
+        rmBtn.innerHTML = "✕";
+        rmBtn.title = "Remove row";
+        rmBtn.type = "button";
+        rmBtn.addEventListener("click", () => removeRow(wrap));
+        if (!removable) rmBtn.style.visibility = "hidden";
+        row.appendChild(rmBtn);
+
+        wrap.appendChild(row);
+        return wrap;
+      }
+
+      function onInput(input, fieldName, row) {
+        input.classList.toggle("filled", input.value.length > 0);
+
+        if (fieldName === "designations[]") {
+          const subj = row.querySelector('input[name="subjects[]"]');
+          if (subj && (!subj.dataset.manuallyEdited || !subj.value)) {
+            subj.value = input.value ? `Application for ${input.value}` : "";
+          }
+        }
+        if (fieldName === "subjects[]") {
+          input.dataset.manuallyEdited = "true";
+        }
+      }
+
+      function addRow() {
+        rowIndex++;
+        const container = document.getElementById("rows-container");
+
+        // Add divider if not first row
+        if (container.children.length > 0) {
+          const divider = document.createElement("hr");
+          divider.className = "divider";
+          container.appendChild(divider);
+        }
+
+        const wrap = createRow(rowIndex, true);
+        container.appendChild(wrap);
+        wrap.querySelector("input").focus();
+        updateCount();
+      }
+
+      function removeRow(wrap) {
+        const container = document.getElementById("rows-container");
+        if (container.children.length > 1) {
+          wrap.style.opacity = "0";
+          wrap.style.transform = "translateX(8px)";
+          wrap.style.transition = "opacity 0.2s, transform 0.2s";
+          setTimeout(() => {
+            const prev = wrap.previousElementSibling;
+
+            // Remove divider if exists
+            if (prev && prev.classList.contains("divider")) {
+              prev.remove();
+            }
+
+            wrap.remove();
+            updateCount();
+          }, 200);
+        }
+      }
+
+      function updateCount() {
+        const n = document.getElementById("rows-container").children.length;
+        document.getElementById("rowCount").textContent =
+          n === 1 ? "1 recipient" : `${n} recipients`;
+      }
+
+      // ─── SUBMIT ───────────────────────────────────────────────────────────
+
+      async function handleSubmit() {
+        const rows = document.querySelectorAll(".row-wrap");
+        const btn = document.getElementById("submitBtn");
+
+        // Simple validation
+        let valid = true;
+        rows.forEach((wrap) => {
+          wrap.querySelectorAll("input[required]").forEach((inp) => {
+            if (!inp.value.trim()) {
+              inp.style.borderColor = "rgba(248,113,113,0.5)";
+              valid = false;
+            } else inp.style.borderColor = "";
+          });
+        });
+        if (!valid) {
+          showToast("Please fill all required fields", "error");
+          return;
+        }
+
+        // Set loading state
+        btn.disabled = true;
+        btn.classList.add("loading");
+
+        // Build form data
+        const formData = new FormData();
+        rows.forEach((wrap) => {
+          const inputs = wrap.querySelectorAll("input");
+          formData.append("emails[]", inputs[0].value.trim());
+          formData.append("companies[]", inputs[1].value.trim());
+          formData.append("designations[]", inputs[2].value.trim());
+          formData.append("subjects[]", inputs[3].value.trim());
+          formData.append("names[]", inputs[4].value.trim());
+        });
+
+        // Show progress
+        const total = rows.length;
+        const progressWrap = document.getElementById("progressWrap");
+        progressWrap.classList.add("visible");
+        updateProgress(0, total);
+
+        // Mark all as sending
+        rows.forEach((w) => setRowState(w, "sending"));
+
+        try {
+          const res = await fetch("/", { method: "POST", body: formData });
+          const data = await res.json();
+
+          // Update row states from result details
+          if (data.results) {
+            rows.forEach((wrap, i) => {
+              const result = data.results[i];
+              setRowState(wrap, result?.success ? "sent" : "failed");
+              updateProgress(i + 1, total);
+            });
+          } else {
+            rows.forEach((w) => setRowState(w, "sent"));
+            updateProgress(total, total);
+          }
+
+          showToast(data.message || `Sent ${total} emails!`, "success");
+        } catch (err) {
+          rows.forEach((w) => setRowState(w, "failed"));
+          showToast("Something went wrong. Check server logs.", "error");
+        }
+
+        btn.disabled = false;
+        btn.classList.remove("loading");
+      }
+
+      function setRowState(wrap, state) {
+        wrap.classList.remove("sending", "sent", "failed");
+        wrap.classList.add(state);
+      }
+
+      function updateProgress(done, total) {
+        const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+        document.getElementById("progressFill").style.width = pct + "%";
+        document.getElementById("progressLabel").textContent =
+          `${done} / ${total}`;
+      }
+
+      // ─── TOAST ───────────────────────────────────────────────────────────
+
+      let toastTimer;
+      function showToast(msg, type = "success") {
+        const toast = document.getElementById("toast");
+        toast.textContent = msg;
+        toast.className = `toast ${type} show`;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 3800);
+      }
+
+      // ─── INIT ─────────────────────────────────────────────────────────────
+      document
+        .getElementById("rows-container")
+        .appendChild(createRow(rowIndex, false));
+      updateCount();
+    </script>
+  </body>
+</html>
