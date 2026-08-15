@@ -513,6 +513,49 @@
       <span class="badge">Send Multiple Mails at a time</span>
     </header>
 
+    <!-- Global Details Card -->
+    <div class="card" style="margin-bottom: 24px;">
+      <div class="card-header">
+        <span>Global Application Details</span>
+      </div>
+      <div style="padding: 16px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;">
+        <div>
+          <label style="font-size: 0.8rem; color: var(--muted); margin-bottom: 6px; display: block;">Experience</label>
+          <input type="text" id="global-experience" value="3+ Years" required />
+        </div>
+        <div>
+          <label style="font-size: 0.8rem; color: var(--muted); margin-bottom: 6px; display: block;">Current Company</label>
+          <input type="text" id="global-current-company" value="Knidal Inc." required />
+        </div>
+        <div>
+          <label style="font-size: 0.8rem; color: var(--muted); margin-bottom: 6px; display: block;">Current CTC</label>
+          <input type="text" id="global-current-ctc" value="7.3 LPA" required />
+        </div>
+        <div>
+          <label style="font-size: 0.8rem; color: var(--muted); margin-bottom: 6px; display: block;">Expected CTC</label>
+          <input type="text" id="global-expected-ctc" value="12 LPA" required />
+        </div>
+        <div>
+          <label style="font-size: 0.8rem; color: var(--muted); margin-bottom: 6px; display: block;">Notice Period</label>
+          <input type="text" id="global-notice-period" value="15 Days" required />
+        </div>
+        <div>
+          <label style="font-size: 0.8rem; color: var(--muted); margin-bottom: 6px; display: block;">Current Location</label>
+          <input type="text" id="global-current-location" value="Bengaluru" required />
+        </div>
+        <div style="grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;">
+          <div>
+            <label style="font-size: 0.8rem; color: var(--muted); margin-bottom: 6px; display: block;">Resume Upload (Optional, overrides local resume.pdf)</label>
+            <input type="file" id="global-resume" accept=".pdf" style="padding: 6px;" />
+          </div>
+          <div>
+            <label style="font-size: 0.8rem; color: var(--muted); margin-bottom: 6px; display: block;">Schedule Send (Optional)</label>
+            <input type="datetime-local" id="global-schedule-time" style="padding: 6px;" />
+          </div>
+        </div>
+      </div>
+    </div>
+
     <div class="card">
       <div class="card-header">
         <span>Application Queue</span>
@@ -744,6 +787,24 @@
           formData.append("subjects[]", inputs[3].value.trim());
           formData.append("names[]", inputs[4].value.trim());
         });
+
+        // Add global form details
+        formData.append("experience", document.getElementById("global-experience").value.trim());
+        formData.append("current_company", document.getElementById("global-current-company").value.trim());
+        formData.append("current_ctc", document.getElementById("global-current-ctc").value.trim());
+        formData.append("expected_ctc", document.getElementById("global-expected-ctc").value.trim());
+        formData.append("notice_period", document.getElementById("global-notice-period").value.trim());
+        formData.append("current_location", document.getElementById("global-current-location").value.trim());
+        
+        const resumeFile = document.getElementById("global-resume").files[0];
+        if (resumeFile) {
+          formData.append("resume", resumeFile);
+        }
+
+        const scheduleTime = document.getElementById("global-schedule-time").value;
+        if (scheduleTime) {
+          formData.append("schedule_time", scheduleTime);
+        }
 
         // Show progress
         const total = rows.length;

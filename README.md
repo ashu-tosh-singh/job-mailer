@@ -15,14 +15,16 @@ Built using **Flask + SMTP**, this tool helps streamline job applications with a
   - Role / Designation
   - Subject
   - Recruiter Name (optional)
-- 📎 Automatic resume attachment
+- 🌍 Global settings for each session:
+  - Experience, Current Company, CTC, Notice Period, Location
+  - Dynamic Resume File Upload
 - 🎨 Premium UI/UX with:
   - Toast notifications
   - Progress bar
   - Row-level status (sent / failed)
 - ⚡ Concurrent email sending using ThreadPoolExecutor
 - 🔗 Clickable LinkedIn profile in email
-- 🧾 HTML + Plain text email support
+- 🧾 HTML + Plain text email support using Jinja2 Templates
 
 ---
 
@@ -35,36 +37,9 @@ Built using **Flask + SMTP**, this tool helps streamline job applications with a
 
 ---
 
-## 📌 Why Gmail SMTP + Outlook Email?
+## 📌 Email Delivery Setup
 
-This project uses a hybrid email setup:
-
-| Purpose | Service |
-|--------|--------|
-| Email Sending | Gmail SMTP |
-| Sender Identity | Outlook |
-
-### 🤔 Why not Outlook SMTP?
-
-Outlook SMTP:
-- Restrictive for automation
-- Often blocks programmatic access
-- Requires complex authentication (OAuth)
-
-### ✅ Why Gmail SMTP?
-
-Gmail SMTP:
-- More reliable and stable
-- Easy setup with App Passwords
-- Less restrictive for automated scripts
-
-### 🎯 Final Result
-
-- Emails are sent via Gmail SMTP
-- But appear as sent from your Outlook email
-- Replies go directly to your Outlook inbox
-
-👉 This ensures both **reliability** and **professional identity**
+This project uses Gmail SMTP for all emails. You will need an App Password to authenticate your account. Replies will go directly to the same Gmail address.
 
 ---
 
@@ -107,7 +82,7 @@ Create a .env file:
 
 GMAIL_EMAIL=your_smtp_gmail@gmail.com
 GMAIL_APP_PASSWORD=your_app_password
-OUTLOOK_EMAIL=your_outlook_email@outlook.com
+SENDER_NAME="Ashutosh Singh"
 PHONE=your_phone_number
 LINKEDIN=https://linkedin.com/in/yourprofile
 

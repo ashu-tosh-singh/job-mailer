@@ -1,0 +1,36 @@
+<html>
+  <body style="font-family:Arial,sans-serif;line-height:1.7;color:#1a202c;max-width:800px">
+    <p>Dear {{ salutation }},</p>
+    <p>I am writing to express my interest in the <strong>{{ designation }}</strong> position at <strong>{{ company }}</strong>.</p>
+    
+    <p>Please find my details below:</p>
+    <ul style="list-style-type: disc; margin-left: 20px;">
+      <li><strong>Experience:</strong> {{ experience }}</li>
+      <li><strong>Current Company:</strong> {{ current_company }}</li>
+      <li><strong>Current CTC:</strong> {{ current_ctc }}</li>
+      <li><strong>Expected CTC:</strong> {{ expected_ctc }}</li>
+      <li><strong>Notice Period:</strong> {{ notice_period }}</li>
+      <li><strong>Current Location:</strong> {{ current_location }}</li>
+    </ul>
+
+    <p><strong>Key Skills:</strong></p>
+    <p>
+      AWS Cloud Infrastructure (EC2, EKS, S3, IAM, VPC, RDS, Load Balancer, CloudFront, Route 53, Secret Manager, Code Pipeline, CloudWatch), Kubernetes, Docker, Terraform, CI/CD Pipeline Automation, Jenkins, GitLab CI, GitHub Actions, Linux Administration, Bash Scripting, Infrastructure as Code (IaC), CloudWatch Monitoring, Cloud Cost Optimization, Deployment Automation, Production Support, Incident Management, Troubleshooting &amp; Root Cause Analysis (RCA), Microservices Architecture, Infrastructure Security, Cloud Networking, High Availability &amp; Scalability, Performance Optimization, Disaster Recovery Planning, Container Orchestration, and DevOps Best Practices.
+    </p>
+
+    <p>
+      My experience aligns closely with your requirements, including CI/CD pipeline implementation, Docker, Kubernetes, Terraform, Linux administration, cloud deployments on AWS, networking fundamentals, and scripting using Bash. I have hands-on experience in deployment automation, infrastructure management, and troubleshooting production systems, and I am highly interested in contributing to your AI-driven platform.
+    </p>
+
+    <p>Please find my resume attached for your review.</p>
+
+    <p>Thank you for your time and consideration.</p>
+
+    <p>
+      Regards,<br/>
+      <strong>{{ sender_name }}</strong><br/>
+      {{ phone }}<br/>
+      <a href="{{ linkedin }}">{{ linkedin }}</a>
+    </p>
+  </body>
+</html>

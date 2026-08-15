@@ -1,0 +1,27 @@
+Dear {{ salutation }},
+
+I am writing to express my interest in the {{ designation }} position at {{ company }}.
+
+Please find my details below:
+
+• Experience: {{ experience }}
+• Current Company: {{ current_company }}
+• Current CTC: {{ current_ctc }}
+• Expected CTC: {{ expected_ctc }}
+• Notice Period: {{ notice_period }}
+• Current Location: {{ current_location }}
+
+Key Skills:
+AWS Cloud Infrastructure (EC2, EKS, S3, IAM, VPC, RDS, Load Balancer, CloudFront, Route 53, Secret Manager, Code Pipeline, CloudWatch), Kubernetes, Docker, Terraform, CI/CD Pipeline Automation, Jenkins, GitLab CI, GitHub Actions, Linux Administration, Bash Scripting, Infrastructure as Code (IaC), CloudWatch Monitoring, Cloud Cost Optimization, Deployment Automation, Production Support, Incident Management, Troubleshooting & Root Cause Analysis (RCA), Microservices Architecture, Infrastructure Security, Cloud Networking, High Availability & Scalability, Performance Optimization, Disaster Recovery Planning, Container Orchestration, and DevOps Best Practices.
+
+My experience aligns closely with your requirements, including CI/CD pipeline implementation, Docker, Kubernetes, Terraform, Linux administration, cloud deployments on AWS, networking fundamentals, and scripting using Bash. I have hands-on experience in deployment automation, infrastructure management, and troubleshooting production systems, and I am highly interested in contributing to your AI-driven platform.
+
+Please find my resume attached for your review.
+
+Thank you for your time and consideration.
+
+Regards,
+
+{{ sender_name }}
+{{ phone }}
+{{ linkedin }}
